@@ -1,0 +1,6 @@
+nltk
+numpy
+matplotlib
+scikit-learn
+Pillow
+opencv-python
