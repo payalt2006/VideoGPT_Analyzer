@@ -43,3 +43,23 @@ def Track(frames,j,motion):
 
     cv2.destroyAllWindows()
     return score
+
+def getTrack(supers,motion,videofile,supQual):
+    scores = []
+    cap = cv2.VideoCapture(videofile)
+    for i in range(len(supers)-1):
+        #print "Super: " + str(i)
+        if supQual[i] > 0.3:
+            frames = []
+            for j in range(supers[i+1]-supers[i]):
+                ret, frame = cap.read()
+                frame = cv2.resize(frame, (640, 480)) 
+                if(ret):
+                    frames.append(frame)
+                else:
+                    break
+            scores.append(Track(frames,supers[i],motion))
+        else:
+            scores.append(0)
+    cap.release()
+    return scores
