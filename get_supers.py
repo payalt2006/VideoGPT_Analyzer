@@ -18,7 +18,9 @@ def getSupers(motion,fps):
             minimas.append(i)
     #print minimas
 
-    space = 5
+    space = int(fps/10)
+    if space < 3:
+        space = 3
 
     for i in range(1,len(supers)-1):
         minimum = supers[i]-(fps-space)
